@@ -239,12 +239,14 @@ def solve_graph(n, adj):
 
 
 def main():
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     src = None
-    for name in os.listdir("/input"):
+    for name in os.listdir(in_dir):
         if name.endswith(".in"):
             src = name
             break
-    with open("/input/" + src, "rb") as fh:
+    with open(os.path.join(in_dir, src), "rb") as fh:
         nums = list(map(int, fh.read().split()))
     if not nums:
         return
@@ -262,8 +264,8 @@ def main():
             adj[u] |= BIT[v]
             adj[v] |= BIT[u]
         out.append(str(solve_graph(n, adj)))
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/" + src[:-3] + ".out", "w") as fh:
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, src[:-3] + ".out"), "w") as fh:
         fh.write("\n".join(out) + "\n")
 
 
